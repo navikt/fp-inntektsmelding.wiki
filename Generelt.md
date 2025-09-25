@@ -12,6 +12,8 @@ For å møte arbeidsgivernes behov har Nav og Team Foreldrepenger valgt å utvik
 ## Arbeidsflyt
 Med innføringen av det nye skjemaet tar Nav et aktivt valg over når Nav trenger en inntektsmelding fra arbeidsgiveren og arbeidsgiverne må sende inn en ny inntektsmelding når denne forespørselen mottas. Dette var ikke praksis tidligere.
 
+* TODO: skjema/tegning med flytt + forklaring på hvordan en forespørsel oppstår.
+
 ## Forespørsel om inntektsmelding
 Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver.
 Forespørslene vises både i arbeidsgivers saksoversikt på nav.no/arbeidsgiver og som en dialog i Altinn Arbeidsflate. Hver forespørsel inneholder en unik lenke til et forhåndsutfylt skjema på nav.no, og denne lenken må benyttes ved innsending.
@@ -20,16 +22,17 @@ Det er som hovedregel ikke mulig å sende inn en inntektsmelding uten en foresp�
 * arbeidstakere som ikke er registrert i Aa-registeret (for eksempel ambassadepersonell, fiskere og utenlandske arbeidstakere)
 
 # Tilgangskontroll
-TODO
+TODO: Overfør fra sykepenger men ikke så detaljert.
 
 # Dialogporten
-TODO
+TODO: Beskriv hvordan vi bruker dialogporten - status endringer - transmissions - generel beskrivelse av flyt
 
 # Abonnement på Altinn eventer
-TODO
+TODO: Kort beskrivelse av prosessen og at de må bruke nav_foreldrepenger_inntektsmelding ressurs + lenke til altinn doc.
+Beskriv forskjellen mellom pull og push meldinger og begrensning av pull 
 
 # Maskinell tilgang til Forespørsel gjennom Dialogporten for LPS leverandører
-TODO
+TODO: Beskrivs at det finnes en api-action med lenke til skjema.
 
 
 
