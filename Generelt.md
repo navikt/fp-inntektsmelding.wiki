@@ -38,6 +38,7 @@ Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdat
 Det opprettes en ny dialog for hver forespørsel NAV trenger. Dersom Nav trenger en ny forespørsel for samme person og samme bedrift, men med ny startdato settes forrige forespørsel til utgått, og ny dialog opprettes.
 Årsaker til av Nav ikke lenger trenger inntektsmelding for en person med en startdato kan være at søknaden trekkes, at startdato endres eller andre opplysninger som gjør at nye opplysninger kreves.
 
+//Todo: skal vi legge inn et eksempel på en dialog?
 
 # Abonnement på Altinn eventer
 TODO: Kort beskrivelse av prosessen og at de må bruke nav_foreldrepenger_inntektsmelding ressurs + lenke til altinn doc.
