@@ -15,9 +15,9 @@ Med innføringen av det nye skjemaet tar Nav et aktivt valg over når Nav trenge
 * TODO: skjema/tegning med flytt + forklaring på hvordan en forespørsel oppstår.
 
 ## Forespørsel om inntektsmelding
-Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver.
-Forespørslene vises både i arbeidsgivers saksoversikt på [nav.no/arbeidsgiver](https://www.nav.no/arbeidsgiver), og kan lese maskinelt gjennom dialogporten APIer. 
-(De maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt skjema på nav.no, og denne lenken må benyttes ved innsending.)
+Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver. Arbeidsgiv er får varsel på mail eller sms.
+Forespørslene vises både i arbeidsgivers saksoversikt på [nav.no/arbeidsgiver](https://www.nav.no/arbeidsgiver), og kan også leses maskinelt gjennom dialogporten APIer. 
+(De maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt inntektsmeldingsskjema på nav.no som kan benyttes for innsending.)
 
 Det er som hovedregel ikke mulig å sende inn en inntektsmelding uten en forespørsel. Det finnes et par unntak hvor arbeidsgiveren kan sende inn på nav.no uten å ha mottatt en forespørsel først. Dette gjelder kun for følgende tilfeller:
 * nyansatte som mottar ytelse fra Nav
