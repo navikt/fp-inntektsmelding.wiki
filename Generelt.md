@@ -40,9 +40,9 @@ sequenceDiagram
 ### Utvidet flyt med Altinn 3 Dialogporten
 ```mermaid
 sequenceDiagram
-    box rgba(255,255,255,0.4) Arbeidsgiver system
+    box rgba(255,255,255,0.4) Arbeidsgiversystem
         participant Arbeidsgiver as Arbeidsgiver
-        participant LPS as LPS-system
+        participant LPS
     end
 
     box rgba(173,216,230,0.4) Altinn
