@@ -1,4 +1,4 @@
-# Welkommen til Team Foreldrepenger sin Inntektsmelding wiki
+# Velkommen til Team Foreldrepenger sin wiki for Inntektsmelding
 
 Her finner du informasjon om NAVs løsning for innsending av inntektsmeldinger for foreldrepenger og svangerskapspenger, samt veiledning for arbeidsgivere om hvordan inntektsmeldinger kan sendes inn til NAV.
 
