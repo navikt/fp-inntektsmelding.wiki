@@ -260,11 +260,11 @@ Eksempel svar fra dialogporten:
 ```
 </details>
 
-### Abonnement på Altinn eventer
-Når man har opprettet en systembruker for en ny kunde (se Tilgangskontroll), anbefaler vi at du oppretter et abonnement på Altinn-hendelser for kunden.
+### Abonnement på Altinn-hendelser
+Når man har opprettet en systembruker for en ny kunde, anbefaler vi at du oppretter et abonnement på Altinn-hendelser for kunden.
 Etter hvert som en foreldrepengersak eller en svangerskapspengersak utvikler seg, vil Nav sende dialoger til arbeidsgiver gjennom Dialogporten. Nye dialoger, eller endringer i eksisterende dialoger, vil generere Altinn-hendelser som et lønns- og personalsystem kan motta varsler om — forutsatt at et abonnement er satt opp.
 
-For å opprette et slikt abonnement må du autentisere deg med et systembruker-token med scopet altinn:events.subscribe, og sende en POST-forespørsel til: https://platform.tt02.altinn.no/events/api/v1/subscriptions
+For å opprette et slikt abonnement må du autentisere deg med et `systembruker`-token med scopet `altinn:events.subscribe`, og sende en POST-forespørsel til: https://platform.tt02.altinn.no/events/api/v1/subscriptions
 
 I forespørselen angir du:
 - hvilket endepunkt du ønsker å motta hendelser på
