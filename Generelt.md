@@ -12,7 +12,69 @@ Nav og Team Foreldrepenger har valgt å utvikle et nytt skjema på [nav.no](http
 ## Arbeidsflyt
 Med innføringen av det nye skjemaet tar Nav et aktivt valg over når Nav trenger en inntektsmelding fra arbeidsgiveren og arbeidsgiverne må sende inn en ny inntektsmelding når denne forespørselen mottas. Dette var ikke praksis tidligere.
 
-* TODO: skjema/tegning med flytt + forklaring på hvordan en forespørsel oppstår.
+### Dagens flyt med min side - arbeidsgiver
+
+```mermaid
+sequenceDiagram
+    participant Arbeidsgiver
+    
+    box rgba(255,192,203,0.4) Nav
+        participant SkjemaNavNo as Min side - arbeidsgiver
+        participant Saksbehandling as Saksbehandlingssystem
+    end
+
+    Saksbehandling->>SkjemaNavNo: Ny forespørsel om inntektsmelding
+    activate SkjemaNavNo
+    
+    SkjemaNavNo-->>Arbeidsgiver: Varsel om ny forespørsel (e-post/SMS)
+    
+    Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
+    SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
+    activate Saksbehandling
+    Saksbehandling->>SkjemaNavNo: Lukk førespørsel
+    deactivate SkjemaNavNo
+    Saksbehandling->>Saksbehandling: Saksbehandling starter
+    deactivate Saksbehandling
+```
+
+### Utvidet flyt med Altinn 3 Dialogporten
+```mermaid
+sequenceDiagram
+    box rgba(255,255,255,0.4) Arbeidsgiver system
+        participant Arbeidsgiver as Arbeidsgiver
+        participant LPS as LPS-system
+    end
+
+    box rgba(173,216,230,0.4) Altinn
+        participant Dialogporten
+    end
+    
+    box rgba(255,192,203,0.4) Nav
+        participant SkjemaNavNo as Min side - arbeidsgiver
+        participant Saksbehandling as Saksbehandlingssystem
+    end
+
+    Saksbehandling->>SkjemaNavNo: Ny forespørsel om inntektsmelding
+    activate SkjemaNavNo
+
+    Saksbehandling->>Dialogporten: Ny forespørsel om inntektsmelding
+    activate Dialogporten
+    
+    Dialogporten-->>LPS: Varsle om ny forespørsel (Altinn event)
+    
+    LPS->>Dialogporten: Hent forespørsler
+    Dialogporten-->>LPS: Liste over forespørsler med lenke til skjema
+        
+    Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
+    SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
+    activate Saksbehandling
+    Saksbehandling->>SkjemaNavNo: Lukk førespørsel
+    deactivate SkjemaNavNo
+    Saksbehandling->>Dialogporten: Lukk førespørsel
+    deactivate Dialogporten
+    Saksbehandling->>Saksbehandling: Saksbehandling starter
+    deactivate Saksbehandling
+```
 
 ## Forespørsel om inntektsmelding
 Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver. Arbeidsgiv er får varsel på mail eller sms.
