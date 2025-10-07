@@ -50,8 +50,8 @@ sequenceDiagram
 ```
 
 ### Utvidet flyt med Altinn 3 Dialogporten
-> [!IMPORTANT]
-> Denne løsningen er ikke tilgjengelig i produksjon ennå - men kan tas i bruk av leverandører i Nav sin testmiljø.
+> [!WARNING]
+> Denne løsningen er ikke tilgjengelig i produksjon ennå - men kan testes av leverandører i Nav sin testmiljø.
 
 Ved innføringen av Altinn 3 Dialogporten blir det mulig for LPS-leverandørene å hente en liste over relevante forespørsler direkte fra Altinn.
 Hver forespørsel vil inneholde en såkalt apiAction, med en lenke til skjemaet på nav.no som sluttbrukeren kan benytte for å sende inn en inntektsmelding.
@@ -147,6 +147,8 @@ sequenceDiagram
 
 
 ## LPS integrasjon
+> [!WARNING]
+> Denne løsningen er ikke tilgjengelig i produksjon ennå - men kan testes av leverandører i Nav sin testmiljø.
 
 ### Dialogporten
 Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
@@ -315,6 +317,9 @@ Eksempel svar fra dialogporten:
 </details>
 
 ### Abonnement på Altinn-hendelser
+> [!WARNING]
+> Denne løsningen er ikke tilgjengelig i produksjon ennå - men kan testes av leverandører i Nav sin testmiljø.
+
 Når man har opprettet en systembruker for en ny kunde, anbefaler vi at du oppretter et abonnement på Altinn-hendelser for kunden.
 Etter hvert som en foreldrepengersak eller en svangerskapspengersak utvikler seg, vil Nav sende dialoger til arbeidsgiver gjennom Dialogporten. Nye dialoger, eller endringer i eksisterende dialoger, vil generere Altinn-hendelser som et lønns- og personalsystem kan motta varsler om — forutsatt at et abonnement er satt opp.
 
