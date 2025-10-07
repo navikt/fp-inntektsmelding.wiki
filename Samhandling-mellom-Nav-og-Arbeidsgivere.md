@@ -72,24 +72,72 @@ sequenceDiagram
     Saksbehandling->>Dialogporten: Ny forespørsel om inntektsmelding
     activate Dialogporten
     
-    Dialogporten-->>LPS: Varsle om ny forespørsel (Altinn event)
+    Dialogporten-->>LPS: Varsle om ny dialog (Altinn event)
     
-    LPS->>Dialogporten: Hent forespørsler
-    Dialogporten-->>LPS: Liste over forespørsler med lenke til skjema
-        
-    Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
+    LPS->>Dialogporten: Hent dialoger
+    activate LPS
+    Dialogporten-->>LPS: Liste med relevante dialoger
+    LPS->>Dialogporten: Hent dialog med lenke til skjema
+    Dialogporten-->>LPS: Dialog med lenke til skjema
+    Arbeidsgiver->>SkjemaNavNo: Bruker lenken til å sende inntektsmelding på nav.no
     SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
     activate Saksbehandling
     Saksbehandling->>SkjemaNavNo: Lukk førespørsel
     deactivate SkjemaNavNo
     Saksbehandling->>Dialogporten: Lukk førespørsel
     deactivate Dialogporten
+    deactivate LPS
     Saksbehandling->>Saksbehandling: Saksbehandling starter
     deactivate Saksbehandling
 ```
 
+
 ## Tilgangskontroll
-TODO: Overfør fra sykepenger men ikke så detaljert.
+
+Ved innsending i Altinn 2 måtte brukeren ha delegert tilgang til tjenesten `4936:1`, samt være registrert som representant for virksomheten inntektsmeldingen ble sendt på vegne av.
+
+Med innføringen av ressursbasert tilgangskontroll i Altinn 3 vil løsningen kontrollere om brukeren som sender inn inntektsmeldingen har tilgang til ressursen `nav_foreldrepenger_inntektsmelding`, og om vedkommende har nødvendige roller i virksomheten. Denne kontrollen utføres av NAV ved kall mot Altinns autorisasjons-API.
+
+På et senere tidspunkt vil ressursen `nav_foreldrepenger_inntektsmelding` inngå i én eller flere såkalte tilgangspakker, men dette er foreløpig ikke avklart.
+
+I en overgangsperiode vil NAV kontrollere både tilgang til den gamle tjenesten og til den nye ressursen for å sikre en smidig overgang. Tilgangsstyring i Altinn 2 vil avvikles når plattformen fases ut i 2026.
+
+Forenklet flytdiagram som beskriver tilgangskontroll:
+```mermaid
+sequenceDiagram
+    participant Arbeidsgiver as Arbeidsgiver
+    box rgba(173,216,230,0.4) Altinn
+        participant Autorisasjon
+    end
+    box rgba(255,192,203,0.4) Nav
+        participant SkjemaNavNo as Min side - arbeidsgiver
+    end
+
+    Arbeidsgiver->>SkjemaNavNo: Bruker lenken til å sende inntektsmelding på nav.no
+    activate Arbeidsgiver
+    activate SkjemaNavNo
+    
+    SkjemaNavNo->>Autorisasjon: Sjekk om bruker er autorisert
+    activate Autorisasjon
+    Autorisasjon-->>Autorisasjon: Har tilgang for bedrift X og ressurs?
+    Autorisasjon->>SkjemaNavNo: Bruker autorisert
+    deactivate Autorisasjon
+    SkjemaNavNo->>Arbeidsgiver: 200 - Vis forhåndutfylt skjema for inntektsmelding
+    deactivate SkjemaNavNo
+    
+    Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
+    activate SkjemaNavNo
+    SkjemaNavNo->>Autorisasjon: Sjekk om bruker er autorisert
+    activate Autorisasjon
+    Autorisasjon-->>Autorisasjon: Har tilgang for bedrift X og ressurs?
+    Autorisasjon->>SkjemaNavNo: Bruker ikke autorisert
+    deactivate Autorisasjon
+    
+    SkjemaNavNo-->>Arbeidsgiver: 401 - Bruker ikke autorisert
+    deactivate Arbeidsgiver
+    deactivate SkjemaNavNo
+```
+
 
 ## LPS integrasjon
 
