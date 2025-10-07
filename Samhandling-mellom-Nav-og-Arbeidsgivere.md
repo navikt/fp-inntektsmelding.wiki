@@ -1,6 +1,13 @@
 ## Formål
 I starten av 2026 fases Altinn 2 ut. Det innebærer at alle dagens tjenester for innsending av inntektsmelding – både maskinelt via LPS-systemer, og manuelt gjennom altinn 2 opphører.
-Nav og Team Foreldrepenger har derfor valgt å utvikle et nytt skjema som er tilgjengelig direkte på [nav.no](https://nav.no/arbeidsgiver). Nav vil i hovedsak gi arbeidsgivere beskjed om når Nav trenger inntektsmelding (heretter forespørsel). Nav trenger inntektsmelding for arbeidstakere, og frilansere som har søkt om Foreldrepenger eller Svangerskapspenger. Nav preutfyller inntektsmeldingsskjemaet med de data Nav har, og arbeidsgiver kan bekrefte eller endre. Ved endring av inntekt må årsak til endring oppgis.
+
+Nav og Team Foreldrepenger har derfor valgt å utvikle et nytt skjema som er tilgjengelig direkte på [nav.no](https://nav.no/arbeidsgiver).
+
+Nav vil i hovedsak gi arbeidsgivere beskjed om når Nav trenger inntektsmelding (heretter forespørsel).
+
+Nav trenger inntektsmelding for arbeidstakere, og frilansere som har søkt om Foreldrepenger eller Svangerskapspenger. 
+
+Nav preutfyller inntektsmeldingsskjemaet med de data Nav har, og arbeidsgiver kan bekrefte eller endre. Ved endring av inntekt må årsak til endring oppgis.
 
 ## Interessenter
 * Alle arbeidsgivere i Norge (sender inn inntektsmelding).
@@ -8,7 +15,7 @@ Nav og Team Foreldrepenger har derfor valgt å utvikle et nytt skjema som er til
 
 ## Forespørsel om inntektsmelding
 Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver. Arbeidsgiver får varsel på mail eller sms.
-Forespørslene vises både i arbeidsgivers saksoversikt på [nav.no/arbeidsgiver](https://www.nav.no/arbeidsgiver), og kan også leses maskinelt gjennom Altinn dialogporten APIer (de maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt inntektsmeldingsskjema på nav.no som kan benyttes for innsending).
+Forespørslene vises både i arbeidsgivers saksoversikt på https://www.nav.no/arbeidsgiver, og kan også leses maskinelt gjennom Altinn dialogporten APIer (de maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt inntektsmeldingsskjema på nav.no som kan benyttes for innsending).
 
 Det er som hovedregel ikke mulig å sende inn en inntektsmelding uten en forespørsel. Det finnes et par unntak hvor arbeidsgiveren kan sende inn på nav.no uten å ha mottatt en forespørsel først. Dette gjelder kun for følgende tilfeller:
 * nyansatte som mottar ytelse fra Nav

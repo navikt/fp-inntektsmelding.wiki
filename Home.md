@@ -4,4 +4,4 @@ Her finner du informasjon om NAVs løsning for innsending av inntektsmeldinger f
 
 Innholdet omfatter også teknisk informasjon om hvordan Lønns- og personalsystemer (LPS), også kalt Sluttbrukersystemer (SBS), kan koble seg til løsningen.
 
-Kom i gang [her](Samhandling-mellom-Nav-og-Arbeidsgivere.md)
+Kom i gang [her](https://github.com/navikt/fp-inntektsmelding/wiki/Samhandling-mellom-Nav-og-Arbeidsgivere).
