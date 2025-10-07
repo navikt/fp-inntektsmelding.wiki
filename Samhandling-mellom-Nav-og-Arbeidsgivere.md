@@ -50,6 +50,9 @@ sequenceDiagram
 ```
 
 ### Utvidet flyt med Altinn 3 Dialogporten
+> [!IMPORTANT]
+> Denne løsningen er ikke tilgjengelig i produksjon ennå - men kan tas i bruk av leverandører i Nav sin testmiljø.
+
 Ved innføringen av Altinn 3 Dialogporten blir det mulig for LPS-leverandørene å hente en liste over relevante forespørsler direkte fra Altinn.
 Hver forespørsel vil inneholde en såkalt apiAction, med en lenke til skjemaet på nav.no som sluttbrukeren kan benytte for å sende inn en inntektsmelding.
 
