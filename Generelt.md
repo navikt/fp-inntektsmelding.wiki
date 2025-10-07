@@ -9,6 +9,15 @@ Nav og Team Foreldrepenger har valgt å utvikle et nytt skjema på [nav.no](http
 * Alle arbeidsgivere i Norge(sender inn inntektsmelding).
 * LPS-leverandører, som vil integrere seg mot Altinn Dialogporten for å hente forespørsler maskinelt, og presentere disse videre til sine kunder(arbeidsgivere).
 
+## Forespørsel om inntektsmelding
+Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver. Arbeidsgiv er får varsel på mail eller sms.
+Forespørslene vises både i arbeidsgivers saksoversikt på [nav.no/arbeidsgiver](https://www.nav.no/arbeidsgiver), og kan også leses maskinelt gjennom dialogporten APIer. 
+(De maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt inntektsmeldingsskjema på nav.no som kan benyttes for innsending.)
+
+Det er som hovedregel ikke mulig å sende inn en inntektsmelding uten en forespørsel. Det finnes et par unntak hvor arbeidsgiveren kan sende inn på nav.no uten å ha mottatt en forespørsel først. Dette gjelder kun for følgende tilfeller:
+* nyansatte som mottar ytelse fra Nav
+* arbeidstakere som ikke er registrert i Aa-registeret (for eksempel ambassadepersonell, fiskere og utenlandske arbeidstakere)
+
 ## Arbeidsflyt
 Med innføringen av det nye skjemaet tar Nav et aktivt valg over når Nav trenger en inntektsmelding fra arbeidsgiveren og arbeidsgiverne må sende inn en ny inntektsmelding når denne forespørselen mottas. Dette var ikke praksis tidligere.
 
@@ -38,14 +47,18 @@ sequenceDiagram
 ```
 
 ### Utvidet flyt med Altinn 3 Dialogporten
+Ved innføringen av Altinn 3 Dialogporten blir det mulig for LPS-leverandørene å hente en liste over relevante forespørsler direkte fra Altinn.
+Hver forespørsel vil inneholde en såkalt apiAction, med en lenke til skjemaet på nav.no som sluttbrukeren kan benytte for å sende inn en inntektsmelding.
+
+
 ```mermaid
 sequenceDiagram
-    box rgba(255,255,255,0.4) Arbeidsgiversystem
+    box rgba(200,200,200,0.4) Arbeidsgiversystem
         participant Arbeidsgiver as Arbeidsgiver
         participant LPS
     end
 
-    box rgba(173,216,230,0.4) Altinn
+    box rgba(173,216,230,0.4) Altinn 3
         participant Dialogporten
     end
     
@@ -76,20 +89,11 @@ sequenceDiagram
     deactivate Saksbehandling
 ```
 
-## Forespørsel om inntektsmelding
-Når en arbeidstaker søker om foreldrepenger eller svangerskapspenger, sender Nav en forespørsel om inntektsmelding til arbeidsgiver. Arbeidsgiv er får varsel på mail eller sms.
-Forespørslene vises både i arbeidsgivers saksoversikt på [nav.no/arbeidsgiver](https://www.nav.no/arbeidsgiver), og kan også leses maskinelt gjennom dialogporten APIer. 
-(De maskinelle forespørslene inneholder en unik lenke til et forhåndsutfylt inntektsmeldingsskjema på nav.no som kan benyttes for innsending.)
-
-Det er som hovedregel ikke mulig å sende inn en inntektsmelding uten en forespørsel. Det finnes et par unntak hvor arbeidsgiveren kan sende inn på nav.no uten å ha mottatt en forespørsel først. Dette gjelder kun for følgende tilfeller:
-* nyansatte som mottar ytelse fra Nav
-* arbeidstakere som ikke er registrert i Aa-registeret (for eksempel ambassadepersonell, fiskere og utenlandske arbeidstakere)
-
-# Tilgangskontroll
+## Tilgangskontroll
 TODO: Overfør fra sykepenger men ikke så detaljert.
 
-# Dialogporten
-Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på nav sine sider via lenken i forespørselen. 
+## Dialogporten
+Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
 
 Forespørslene som opprettes i dialogporten kan lese maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) eller ved å abonnere på events (se beskrivelse under eget kapittel).  
 
@@ -102,11 +106,11 @@ Det opprettes en ny dialog for hver forespørsel NAV trenger. Dersom Nav trenger
 
 //Todo: skal vi legge inn et eksempel på en dialog?
 
-# Abonnement på Altinn eventer
+## Abonnement på Altinn eventer
 TODO: Kort beskrivelse av prosessen og at de må bruke nav_foreldrepenger_inntektsmelding ressurs + lenke til altinn doc.
 Beskriv forskjellen mellom pull og push meldinger og begrensning av pull 
 
-# Maskinell tilgang til Forespørsel gjennom Dialogporten for LPS leverandører
+## Maskinell tilgang til Forespørsel gjennom Dialogporten for LPS leverandører
 TODO: Beskrivs at det finnes en api-action med lenke til skjema.
 
 
