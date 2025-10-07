@@ -107,8 +107,54 @@ Det opprettes en ny dialog for hver forespørsel NAV trenger. Dersom Nav trenger
 //Todo: skal vi legge inn et eksempel på en dialog?
 
 ## Abonnement på Altinn eventer
-TODO: Kort beskrivelse av prosessen og at de må bruke nav_foreldrepenger_inntektsmelding ressurs + lenke til altinn doc.
-Beskriv forskjellen mellom pull og push meldinger og begrensning av pull 
+Når man har opprettet en systembruker for en ny kunde (se Tilgangskontroll), anbefaler vi at du oppretter et abonnement på Altinn-hendelser for kunden.
+Etter hvert som en sykepengesak utvikler seg, vil Nav sende dialoger til arbeidsgiver gjennom Dialogporten. Nye dialoger, eller endringer i eksisterende dialoger, vil generere Altinn-hendelser som et lønns- og personalsystem kan motta varsler om — forutsatt at et abonnement er satt opp.
+
+For å opprette et slikt abonnement må du autentisere deg med et systembruker-token med scopet altinn:events.subscribe, og sende en POST-forespørsel til: https://platform.tt02.altinn.no/events/api/v1/subscriptions
+
+I forespørselen angir du:
+- hvilket endepunkt du ønsker å motta hendelser på
+- hvilken Altinn-ressurs du skal motta hendelser fra
+- hvilken organisasjon abonnementet gjelder for
+
+Mer informasjon finner du i Altinns API-dokumentasjon [her](https://docs.altinn.studio/nb/events/api/openapi/).
+
+Her er et eksempel på hvordan en slik abonnement-request kan se ut:
+
+```json
+{
+  "endPoint": "https://lps-system.no/endepunkt-for-mottak-av-altinn-eventer",
+  "resourceFilter": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
+  "subjectFilter": "/organisation/{{kundens orgnr}}"
+}
+```
+
+Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hentet fra Altinn sin [Events-dokumentasjon](https://docs.altinn.studio/dialogporten/reference/events/)):
+
+```json
+{
+    "specversion": "1.0",
+    // Unique event id
+    "id": "91f2388f-bd8c-4647-8684-fd9f68af5b15",
+    // See tables above for possible types
+    "type": "dialogporten.dialog.created.v1",
+    // Timestamp for when the event occured in Dialogporten
+    "time": "2025-02-19T08:00:06.4014168Z",
+    // urn:altinn:resource:{serviceResource}
+    "resource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding", 
+    // Dialog-ID
+    "resourceinstance": "f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
+    // Party
+    "subject": "urn:altinn:organization:identifier-no::991825827",
+    // URL to activity in Dialogporten
+    "source": "https://platform.altinn.no/dialogporten/api/v1/enduser/dialogs/f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
+    // These are additional fields, if present in the dialog (all are optional).
+    "data": { 
+        "process": "urn:some:process:id",
+        "precedingProcess": "urn:some:preceding:process:id"
+    }
+} 
+```
 
 ## Maskinell tilgang til Forespørsel gjennom Dialogporten for LPS leverandører
 TODO: Beskrivs at det finnes en api-action med lenke til skjema.
