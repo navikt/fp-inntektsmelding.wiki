@@ -1,6 +1,3 @@
-# WIP – ikke ta i bruk før dokumentet er ferdigstilt
-Dokumentasjonen beskriver innsending av inntektsmeldinger som gjelder **foreldrepenger** og **svangerskapspenger**.
-
 ## Formål
 I starten av 2026 fases Altinn 2 ut. Det innebærer at alle dagens tjenester for innsending av inntektsmelding – både maskinelt via LPS-systemer, og manuelt gjennom altinn 2 opphører.
 Nav og Team Foreldrepenger har derfor valgt å utvikle et nytt skjema som er tilgjengelig direkte på [nav.no](https://nav.no/arbeidsgiver). Nav vil i hovedsak gi arbeidsgivere beskjed om når Nav trenger inntektsmelding (heretter forespørsel). Nav trenger inntektsmelding for arbeidstakere, og frilansere som har søkt om Foreldrepenger eller Svangerskapspenger. Nav preutfyller inntektsmeldingsskjemaet med de data Nav har, og arbeidsgiver kan bekrefte eller endre. Ved endring av inntekt må årsak til endring oppgis.
@@ -25,7 +22,7 @@ Med innføringen av det nye skjemaet tar Nav et aktivt valg over når Nav trenge
 ```mermaid
 sequenceDiagram
     participant Arbeidsgiver
-    
+
     box rgba(255,192,203,0.4) Nav
         participant SkjemaNavNo as Min side - arbeidsgiver
         participant Saksbehandling as Saksbehandlingssystem
@@ -33,9 +30,9 @@ sequenceDiagram
 
     Saksbehandling->>SkjemaNavNo: Ny forespørsel om inntektsmelding
     activate SkjemaNavNo
-    
+
     SkjemaNavNo-->>Arbeidsgiver: Varsel om ny forespørsel (e-post/SMS)
-    
+
     Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
     SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
     activate Saksbehandling
@@ -60,7 +57,7 @@ sequenceDiagram
     box rgba(173,216,230,0.4) Altinn 3
         participant Dialogporten
     end
-    
+
     box rgba(255,192,203,0.4) Nav
         participant SkjemaNavNo as Min side - arbeidsgiver
         participant Saksbehandling as Saksbehandlingssystem
@@ -71,9 +68,9 @@ sequenceDiagram
 
     Saksbehandling->>Dialogporten: Ny forespørsel om inntektsmelding
     activate Dialogporten
-    
+
     Dialogporten-->>LPS: Varsle om ny dialog (Altinn event)
-    
+
     LPS->>Dialogporten: Hent dialoger
     activate LPS
     Dialogporten-->>LPS: Liste med relevante dialoger
@@ -116,7 +113,7 @@ sequenceDiagram
     Arbeidsgiver->>SkjemaNavNo: Bruker lenken til å sende inntektsmelding på nav.no
     activate Arbeidsgiver
     activate SkjemaNavNo
-    
+
     SkjemaNavNo->>Autorisasjon: Sjekk om bruker er autorisert
     activate Autorisasjon
     Autorisasjon-->>Autorisasjon: Har tilgang for bedrift X og ressurs?
@@ -124,7 +121,7 @@ sequenceDiagram
     deactivate Autorisasjon
     SkjemaNavNo->>Arbeidsgiver: 200 - Vis forhåndutfylt skjema for inntektsmelding
     deactivate SkjemaNavNo
-    
+
     Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
     activate SkjemaNavNo
     SkjemaNavNo->>Autorisasjon: Sjekk om bruker er autorisert
@@ -132,7 +129,7 @@ sequenceDiagram
     Autorisasjon-->>Autorisasjon: Har tilgang for bedrift X og ressurs?
     Autorisasjon->>SkjemaNavNo: Bruker ikke autorisert
     deactivate Autorisasjon
-    
+
     SkjemaNavNo-->>Arbeidsgiver: 401 - Bruker ikke autorisert
     deactivate Arbeidsgiver
     deactivate SkjemaNavNo
@@ -159,150 +156,150 @@ Eksempel svar fra dialogporten:
 
 ```json
 {
-    "id": "0199050b-ecb8-70cd-b008-d02951c7924b",
-    "revision": "90db3ea5-f999-48cb-91e1-bd5d07b6ab9d",
-    "org": "nav",
-    "serviceResource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
-    "serviceResourceType": "genericaccessresource",
-    "party": "urn:altinn:organization:identifier-no:311592882",
-    "createdAt": "2025-09-01T11:31:31.6399620Z",
-    "updatedAt": "2025-09-01T11:31:31.6399620Z",
-    "contentUpdatedAt": "2025-09-01T11:31:31.6399620Z",
-    "status": "RequiresAttention",
-    "systemLabel": "Archive",
-    "isApiOnly": false,
-    "hasUnopenedContent": true,
-    "content": {
-        "title": {
-            "value": [
-                {
-                    "value": "Inntektsmelding for Vrien Dusj (02.05.03)",
-                    "languageCode": "nb"
-                }
-            ],
-            "mediaType": "text/plain"
-        },
-        "summary": {
-            "value": [
-                {
-                    "value": "Nav trenger inntektsmelding for å behandle søknad om foreldrepenger med startdato 2025-09-01.",
-                    "languageCode": "nb"
-                }
-            ],
-            "mediaType": "text/plain"
+  "id": "0199050b-ecb8-70cd-b008-d02951c7924b",
+  "revision": "90db3ea5-f999-48cb-91e1-bd5d07b6ab9d",
+  "org": "nav",
+  "serviceResource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
+  "serviceResourceType": "genericaccessresource",
+  "party": "urn:altinn:organization:identifier-no:311592882",
+  "createdAt": "2025-09-01T11:31:31.6399620Z",
+  "updatedAt": "2025-09-01T11:31:31.6399620Z",
+  "contentUpdatedAt": "2025-09-01T11:31:31.6399620Z",
+  "status": "RequiresAttention",
+  "systemLabel": "Archive",
+  "isApiOnly": false,
+  "hasUnopenedContent": true,
+  "content": {
+    "title": {
+      "value": [
+        {
+          "value": "Inntektsmelding for Vrien Dusj (02.05.03)",
+          "languageCode": "nb"
         }
+      ],
+      "mediaType": "text/plain"
     },
-    "dialogToken": "*******",
-    "fromServiceOwnerTransmissionsCount": 1,
-    "fromPartyTransmissionsCount": 0,
-    "transmissions": [
+    "summary": {
+      "value": [
         {
-            "id": "0199050b-ecb6-759e-ae3d-9ec4e908820e",
-            "createdAt": "2025-09-01T11:31:31.6399620Z",
-            "isAuthorized": true,
-            "extendedType": "INNTEKTSMELDING",
-            "type": "Request",
-            "sender": {
-                "actorType": "ServiceOwner"
-            },
-            "isOpened": false,
-            "content": {
-                "title": {
-                    "value": [
-                        {
-                            "value": "Send inn inntektsmelding",
-                            "languageCode": "nb"
-                        }
-                    ],
-                    "mediaType": "text/plain"
-                }
-            },
-            "attachments": [
-                {
-                    "id": "0199050b-ecb8-70cd-b03b-c91b3c24456d",
-                    "displayName": [
-                        {
-                            "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
-                            "languageCode": "nb"
-                        }
-                    ],
-                    "urls": [
-                        {
-                            "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
-                            "mediaType": "nb",
-                            "consumerType": "Gui"
-                        }
-                    ]
-                }
-            ]
+          "value": "Nav trenger inntektsmelding for å behandle søknad om foreldrepenger med startdato 2025-09-01.",
+          "languageCode": "nb"
         }
-    ],
-    // api-action med lenke til skjema
-    "apiActions": [
-        {
-            "id": "0199050b-ecb8-70cd-b00b-1839cb1c6f49",
-            "action": "read",
-            "isAuthorized": true,
-            "name": "Innsending av inntektsmelding for foreldrepenger med startdato 01.09.25",
-            "endpoints": [
-                {
-                    "id": "0199050b-ecb8-70cd-b00c-b49b31c9f34e",
-                    "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
-                    "httpMethod": "GET",
-                    "deprecated": false
-                }
-            ]
-        }
-    ],
-    "seenSinceLastUpdate": [
-        {
-            "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
-            "seenAt": "2025-09-01T11:39:00.7223220Z",
-            "seenBy": {
-                "actorType": "PartyRepresentative",
-                "actorName": "FATTIGMANN MODIG",
-                "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
-            },
-            "isViaServiceOwner": false,
-            "isCurrentEndUser": false
-        },
-        {
-            "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
-            "seenAt": "2025-09-11T19:30:27.7802360Z",
-            "seenBy": {
-                "actorType": "PartyRepresentative",
-                "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
-            },
-            "isViaServiceOwner": false,
-            "isCurrentEndUser": true
-        }
-    ],
-    "seenSinceLastContentUpdate": [
-        {
-            "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
-            "seenAt": "2025-09-01T11:39:00.7223220Z",
-            "seenBy": {
-                "actorType": "PartyRepresentative",
-                "actorName": "FATTIGMANN MODIG",
-                "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
-            },
-            "isViaServiceOwner": false,
-            "isCurrentEndUser": false
-        },
-        {
-            "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
-            "seenAt": "2025-09-11T19:30:27.7802360Z",
-            "seenBy": {
-                "actorType": "PartyRepresentative",
-                "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
-            },
-            "isViaServiceOwner": false,
-            "isCurrentEndUser": true
-        }
-    ],
-    "endUserContext": {
-        "revision": "9d05c954-602f-411b-b01c-1991bdde3d23"
+      ],
+      "mediaType": "text/plain"
     }
+  },
+  "dialogToken": "*******",
+  "fromServiceOwnerTransmissionsCount": 1,
+  "fromPartyTransmissionsCount": 0,
+  "transmissions": [
+    {
+      "id": "0199050b-ecb6-759e-ae3d-9ec4e908820e",
+      "createdAt": "2025-09-01T11:31:31.6399620Z",
+      "isAuthorized": true,
+      "extendedType": "INNTEKTSMELDING",
+      "type": "Request",
+      "sender": {
+        "actorType": "ServiceOwner"
+      },
+      "isOpened": false,
+      "content": {
+        "title": {
+          "value": [
+            {
+              "value": "Send inn inntektsmelding",
+              "languageCode": "nb"
+            }
+          ],
+          "mediaType": "text/plain"
+        }
+      },
+      "attachments": [
+        {
+          "id": "0199050b-ecb8-70cd-b03b-c91b3c24456d",
+          "displayName": [
+            {
+              "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
+              "languageCode": "nb"
+            }
+          ],
+          "urls": [
+            {
+              "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+              "mediaType": "nb",
+              "consumerType": "Gui"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  // api-action med lenke til skjema
+  "apiActions": [
+    {
+      "id": "0199050b-ecb8-70cd-b00b-1839cb1c6f49",
+      "action": "read",
+      "isAuthorized": true,
+      "name": "Innsending av inntektsmelding for foreldrepenger med startdato 01.09.25",
+      "endpoints": [
+        {
+          "id": "0199050b-ecb8-70cd-b00c-b49b31c9f34e",
+          "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+          "httpMethod": "GET",
+          "deprecated": false
+        }
+      ]
+    }
+  ],
+  "seenSinceLastUpdate": [
+    {
+      "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
+      "seenAt": "2025-09-01T11:39:00.7223220Z",
+      "seenBy": {
+        "actorType": "PartyRepresentative",
+        "actorName": "FATTIGMANN MODIG",
+        "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+      },
+      "isViaServiceOwner": false,
+      "isCurrentEndUser": false
+    },
+    {
+      "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
+      "seenAt": "2025-09-11T19:30:27.7802360Z",
+      "seenBy": {
+        "actorType": "PartyRepresentative",
+        "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
+      },
+      "isViaServiceOwner": false,
+      "isCurrentEndUser": true
+    }
+  ],
+  "seenSinceLastContentUpdate": [
+    {
+      "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
+      "seenAt": "2025-09-01T11:39:00.7223220Z",
+      "seenBy": {
+        "actorType": "PartyRepresentative",
+        "actorName": "FATTIGMANN MODIG",
+        "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+      },
+      "isViaServiceOwner": false,
+      "isCurrentEndUser": false
+    },
+    {
+      "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
+      "seenAt": "2025-09-11T19:30:27.7802360Z",
+      "seenBy": {
+        "actorType": "PartyRepresentative",
+        "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
+      },
+      "isViaServiceOwner": false,
+      "isCurrentEndUser": true
+    }
+  ],
+  "endUserContext": {
+    "revision": "9d05c954-602f-411b-b01c-1991bdde3d23"
+  }
 }
 ```
 </details>
@@ -337,26 +334,26 @@ Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hente
 
 ```json
 {
-    "specversion": "1.0",
-    // Unique event id
-    "id": "91f2388f-bd8c-4647-8684-fd9f68af5b15",
-    // See tables above for possible types
-    "type": "dialogporten.dialog.created.v1",
-    // Timestamp for when the event occured in Dialogporten
-    "time": "2025-02-19T08:00:06.4014168Z",
-    // urn:altinn:resource:{serviceResource}
-    "resource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding", 
-    // Dialog-ID
-    "resourceinstance": "f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
-    // Party
-    "subject": "urn:altinn:organization:identifier-no::991825827",
-    // URL to activity in Dialogporten
-    "source": "https://platform.altinn.no/dialogporten/api/v1/enduser/dialogs/f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
-    // These are additional fields, if present in the dialog (all are optional).
-    "data": { 
-        "process": "urn:some:process:id",
-        "precedingProcess": "urn:some:preceding:process:id"
-    }
+  "specversion": "1.0",
+  // Unique event id
+  "id": "91f2388f-bd8c-4647-8684-fd9f68af5b15",
+  // See tables above for possible types
+  "type": "dialogporten.dialog.created.v1",
+  // Timestamp for when the event occured in Dialogporten
+  "time": "2025-02-19T08:00:06.4014168Z",
+  // urn:altinn:resource:{serviceResource}
+  "resource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
+  // Dialog-ID
+  "resourceinstance": "f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
+  // Party
+  "subject": "urn:altinn:organization:identifier-no::991825827",
+  // URL to activity in Dialogporten
+  "source": "https://platform.altinn.no/dialogporten/api/v1/enduser/dialogs/f4e6df3c-7434-44c3-875e-8dca1cdf0b20",
+  // These are additional fields, if present in the dialog (all are optional).
+  "data": {
+    "process": "urn:some:process:id",
+    "precedingProcess": "urn:some:preceding:process:id"
+  }
 } 
 ```
 
