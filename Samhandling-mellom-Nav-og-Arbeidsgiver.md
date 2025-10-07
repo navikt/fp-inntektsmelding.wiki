@@ -92,7 +92,9 @@ sequenceDiagram
 ## Tilgangskontroll
 TODO: Overfør fra sykepenger men ikke så detaljert.
 
-## Dialogporten
+## LPS integrasjon
+
+### Dialogporten
 Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
 
 Forespørslene som opprettes i dialogporten kan lese maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) eller ved å abonnere på events (se beskrivelse under eget kapittel).  
@@ -104,9 +106,161 @@ Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdat
 Det opprettes en ny dialog for hver forespørsel NAV trenger. Dersom Nav trenger en ny forespørsel for samme person og samme bedrift, men med ny startdato settes forrige forespørsel til utgått, og ny dialog opprettes.
 Årsaker til av Nav ikke lenger trenger inntektsmelding kan være fordi søknaden trekkes, at startdato endres eller andre opplysninger som gjør at nye opplysninger kreves.
 
-//Todo: skal vi legge inn et eksempel på en dialog?
+Eksempel svar fra dialogporten:
+<details>
+  <summary>Eksempel</summary> 
 
-## Abonnement på Altinn eventer
+```json
+{
+    "id": "0199050b-ecb8-70cd-b008-d02951c7924b",
+    "revision": "90db3ea5-f999-48cb-91e1-bd5d07b6ab9d",
+    "org": "nav",
+    "serviceResource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
+    "serviceResourceType": "genericaccessresource",
+    "party": "urn:altinn:organization:identifier-no:311592882",
+    "createdAt": "2025-09-01T11:31:31.6399620Z",
+    "updatedAt": "2025-09-01T11:31:31.6399620Z",
+    "contentUpdatedAt": "2025-09-01T11:31:31.6399620Z",
+    "status": "RequiresAttention",
+    "systemLabel": "Archive",
+    "isApiOnly": false,
+    "hasUnopenedContent": true,
+    "content": {
+        "title": {
+            "value": [
+                {
+                    "value": "Inntektsmelding for Vrien Dusj (02.05.03)",
+                    "languageCode": "nb"
+                }
+            ],
+            "mediaType": "text/plain"
+        },
+        "summary": {
+            "value": [
+                {
+                    "value": "Nav trenger inntektsmelding for å behandle søknad om foreldrepenger med startdato 2025-09-01.",
+                    "languageCode": "nb"
+                }
+            ],
+            "mediaType": "text/plain"
+        }
+    },
+    "dialogToken": "*******",
+    "fromServiceOwnerTransmissionsCount": 1,
+    "fromPartyTransmissionsCount": 0,
+    "transmissions": [
+        {
+            "id": "0199050b-ecb6-759e-ae3d-9ec4e908820e",
+            "createdAt": "2025-09-01T11:31:31.6399620Z",
+            "isAuthorized": true,
+            "extendedType": "INNTEKTSMELDING",
+            "type": "Request",
+            "sender": {
+                "actorType": "ServiceOwner"
+            },
+            "isOpened": false,
+            "content": {
+                "title": {
+                    "value": [
+                        {
+                            "value": "Send inn inntektsmelding",
+                            "languageCode": "nb"
+                        }
+                    ],
+                    "mediaType": "text/plain"
+                }
+            },
+            "attachments": [
+                {
+                    "id": "0199050b-ecb8-70cd-b03b-c91b3c24456d",
+                    "displayName": [
+                        {
+                            "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
+                            "languageCode": "nb"
+                        }
+                    ],
+                    "urls": [
+                        {
+                            "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+                            "mediaType": "nb",
+                            "consumerType": "Gui"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    // api-action med lenke til skjema
+    "apiActions": [
+        {
+            "id": "0199050b-ecb8-70cd-b00b-1839cb1c6f49",
+            "action": "read",
+            "isAuthorized": true,
+            "name": "Innsending av inntektsmelding for foreldrepenger med startdato 01.09.25",
+            "endpoints": [
+                {
+                    "id": "0199050b-ecb8-70cd-b00c-b49b31c9f34e",
+                    "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+                    "httpMethod": "GET",
+                    "deprecated": false
+                }
+            ]
+        }
+    ],
+    "seenSinceLastUpdate": [
+        {
+            "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
+            "seenAt": "2025-09-01T11:39:00.7223220Z",
+            "seenBy": {
+                "actorType": "PartyRepresentative",
+                "actorName": "FATTIGMANN MODIG",
+                "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+            },
+            "isViaServiceOwner": false,
+            "isCurrentEndUser": false
+        },
+        {
+            "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
+            "seenAt": "2025-09-11T19:30:27.7802360Z",
+            "seenBy": {
+                "actorType": "PartyRepresentative",
+                "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
+            },
+            "isViaServiceOwner": false,
+            "isCurrentEndUser": true
+        }
+    ],
+    "seenSinceLastContentUpdate": [
+        {
+            "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
+            "seenAt": "2025-09-01T11:39:00.7223220Z",
+            "seenBy": {
+                "actorType": "PartyRepresentative",
+                "actorName": "FATTIGMANN MODIG",
+                "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+            },
+            "isViaServiceOwner": false,
+            "isCurrentEndUser": false
+        },
+        {
+            "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
+            "seenAt": "2025-09-11T19:30:27.7802360Z",
+            "seenBy": {
+                "actorType": "PartyRepresentative",
+                "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
+            },
+            "isViaServiceOwner": false,
+            "isCurrentEndUser": true
+        }
+    ],
+    "endUserContext": {
+        "revision": "9d05c954-602f-411b-b01c-1991bdde3d23"
+    }
+}
+```
+</details>
+
+### Abonnement på Altinn eventer
 Når man har opprettet en systembruker for en ny kunde (se Tilgangskontroll), anbefaler vi at du oppretter et abonnement på Altinn-hendelser for kunden.
 Etter hvert som en foreldrepengersak eller en svangerskapspengersak utvikler seg, vil Nav sende dialoger til arbeidsgiver gjennom Dialogporten. Nye dialoger, eller endringer i eksisterende dialoger, vil generere Altinn-hendelser som et lønns- og personalsystem kan motta varsler om — forutsatt at et abonnement er satt opp.
 
@@ -130,6 +284,9 @@ Her er et eksempel på hvordan en slik abonnement-request kan se ut:
 ```
 
 Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hentet fra Altinn sin [Events-dokumentasjon](https://docs.altinn.studio/dialogporten/reference/events/)):
+
+<details>
+  <summary>Eksempel</summary> 
 
 ```json
 {
@@ -156,9 +313,7 @@ Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hente
 } 
 ```
 
-## Maskinell tilgang til Forespørsel gjennom Dialogporten for LPS leverandører
-TODO: Beskrivs at det finnes en api-action med lenke til skjema.
-
+</details>
 
 
  
