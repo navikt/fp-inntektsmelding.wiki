@@ -283,7 +283,7 @@ Her er et eksempel på hvordan en slik abonnement-request kan se ut:
 }
 ```
 
-Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hentet fra Altinn sin [Events-dokumentasjon](https://docs.altinn.studio/dialogporten/reference/events/)):
+Her er et eksempel på hvordan et Altinn event fra Dialogporten kan se ut (hentet fra Altinn sin [Events-dokumentasjon](https://docs.altinn.studio/nb/events/subscribe-to-events/)):
 
 <details>
   <summary>Eksempel</summary> 
