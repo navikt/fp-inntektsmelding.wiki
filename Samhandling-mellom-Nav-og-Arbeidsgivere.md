@@ -103,7 +103,7 @@ sequenceDiagram
 
 Ved innsending i Altinn 2 måtte brukeren ha delegert tilgang til tjenesten `4936:1`, samt være registrert som representant for virksomheten inntektsmeldingen ble sendt på vegne av.
 
-Med innføringen av ressursbasert tilgangskontroll i Altinn 3 vil løsningen kontrollere om brukeren som sender inn inntektsmeldingen har tilgang til ressursen `nav_foreldrepenger_inntektsmelding`, og om vedkommende har nødvendige roller i virksomheten. Denne kontrollen utføres av NAV ved kall mot Altinns autorisasjons-API.
+Med innføringen av ressursbasert tilgangskontroll i Altinn 3 vil løsningen kontrollere om brukeren som sender inn inntektsmeldingen har tilgang til ressursen `nav_foreldrepenger_inntektsmelding`, og om vedkommende har nødvendige roller i virksomheten. Denne kontrollen utføres av Nav ved kall mot Altinns autorisasjons-API.
 
 På et senere tidspunkt vil ressursen `nav_foreldrepenger_inntektsmelding` inngå i én eller flere såkalte tilgangspakker, men dette er foreløpig ikke avklart.
 
