@@ -107,7 +107,7 @@ Med innføringen av ressursbasert tilgangskontroll i Altinn 3 vil løsningen kon
 
 På et senere tidspunkt vil ressursen `nav_foreldrepenger_inntektsmelding` inngå i én eller flere såkalte tilgangspakker, men dette er foreløpig ikke avklart.
 
-I en overgangsperiode vil NAV kontrollere både tilgang til den gamle tjenesten og til den nye ressursen for å sikre en smidig overgang. Tilgangsstyring i Altinn 2 vil avvikles når plattformen fases ut i 2026.
+I en overgangsperiode vil Nav kontrollere både tilgang til den gamle tjenesten og til den nye ressursen for å sikre en smidig overgang. Tilgangsstyring i Altinn 2 vil avvikles når plattformen fases ut i 2026.
 
 Forenklet flytdiagram som beskriver tilgangskontroll:
 ```mermaid
