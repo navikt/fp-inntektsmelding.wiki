@@ -43,7 +43,7 @@ sequenceDiagram
     Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
     SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
     activate Saksbehandling
-    Saksbehandling->>SkjemaNavNo: Førespørsel ferdig
+    Saksbehandling->>SkjemaNavNo: Førespørsel settes til ferdig
     deactivate SkjemaNavNo
     Saksbehandling->>Saksbehandling: Saksbehandling starter
     deactivate Saksbehandling
@@ -89,9 +89,9 @@ sequenceDiagram
     Arbeidsgiver->>SkjemaNavNo: Bruker lenken til å sende inntektsmelding på nav.no
     SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
     activate Saksbehandling
-    Saksbehandling->>SkjemaNavNo: Lukk førespørsel
+    Saksbehandling->>SkjemaNavNo: Førespørsel settes til ferdig
     deactivate SkjemaNavNo
-    Saksbehandling->>Dialogporten: Lukk førespørsel
+    Saksbehandling->>Dialogporten: Førespørsel settes til ferdig
     deactivate Dialogporten
     deactivate LPS
     Saksbehandling->>Saksbehandling: Saksbehandling starter
