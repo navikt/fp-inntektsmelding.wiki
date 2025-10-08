@@ -43,7 +43,7 @@ sequenceDiagram
     Arbeidsgiver->>SkjemaNavNo: Send inntektsmelding
     SkjemaNavNo->>Saksbehandling: Inntektsmelding mottatt
     activate Saksbehandling
-    Saksbehandling->>SkjemaNavNo: Lukk førespørsel
+    Saksbehandling->>SkjemaNavNo: Førespørsel ferdig
     deactivate SkjemaNavNo
     Saksbehandling->>Saksbehandling: Saksbehandling starter
     deactivate Saksbehandling
