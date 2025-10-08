@@ -101,7 +101,7 @@ sequenceDiagram
 
 ## Tilgangskontroll
 
-Ved innsending i Altinn 2 måtte brukeren ha delegert tilgang til tjenesten `4936:1`, samt være registrert som representant for virksomheten inntektsmeldingen ble sendt på vegne av.
+Ved innsending i Altinn 2 må brukeren ha delegert tilgang til tjenesten `4936:1`, samt være registrert som representant for virksomheten inntektsmeldingen ble sendt på vegne av.
 
 Med innføringen av ressursbasert tilgangskontroll i Altinn 3 vil løsningen kontrollere om brukeren som sender inn inntektsmeldingen har tilgang til ressursen `nav_foreldrepenger_inntektsmelding`, og om vedkommende har nødvendige roller i virksomheten. Denne kontrollen utføres av Nav ved kall mot Altinns autorisasjons-API.
 
