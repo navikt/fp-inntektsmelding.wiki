@@ -1,5 +1,5 @@
 ## Formål
-I starten av 2026 fases Altinn 2 ut. Det innebærer at alle dagens tjenester for innsending av inntektsmelding – både maskinelt via LPS-systemer, og manuelt gjennom altinn 2 opphører.
+I starten av 2026 fases Altinn 2 ut. Det innebærer at alle dagens tjenester for innsending av inntektsmelding – både maskinelt via LPS-systemer, og manuelt gjennom Altinn 2 opphører.
 
 Nav og Team Foreldrepenger har derfor valgt å utvikle et nytt skjema som er tilgjengelig direkte på [nav.no](https://nav.no/arbeidsgiver).
 
