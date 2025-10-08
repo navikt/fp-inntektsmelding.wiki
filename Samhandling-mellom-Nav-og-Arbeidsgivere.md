@@ -148,7 +148,7 @@ sequenceDiagram
 
 ## LPS integrasjon
 > [!WARNING]
-> Løsningen er foreløpig ikke tilgjengelig i produksjon, men kan testes av leverandører i NAVs testmiljø.
+> Løsningen er foreløpig ikke tilgjengelig i produksjon, men kan testes av leverandører i Navs testmiljø.
 
 ### Dialogporten
 Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
