@@ -151,7 +151,7 @@ sequenceDiagram
 > Løsningen er foreløpig ikke tilgjengelig i produksjon, men kan testes av leverandører i Navs testmiljø.
 
 ### Dialogporten
-Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når Nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en ferdigutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
+Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når Nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns- og personalsystem, og komme direkte til innsendingsskjemaet for en ferdigutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
 
 Forespørslene som opprettes i dialogporten kan leses maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) og/eller ved å abonnere på events (se beskrivelse under eget kapittel).  
 
