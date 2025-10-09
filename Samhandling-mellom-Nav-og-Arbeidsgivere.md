@@ -153,7 +153,7 @@ sequenceDiagram
 ### Dialogporten
 Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når Nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en ferdigutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
 
-Forespørslene som opprettes i dialogporten kan lese maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) eller ved å abonnere på events (se beskrivelse under eget kapittel).  
+Forespørslene som opprettes i dialogporten kan leses maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) og/eller ved å abonnere på events (se beskrivelse under eget kapittel).  
 
 Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (RequiresAttention). Det opprettes en transmission (også kalt forsendelse) med en api action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på nav.no/arbeidsgiver.  
 
