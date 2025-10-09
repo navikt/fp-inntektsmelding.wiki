@@ -7,7 +7,7 @@ Nav vil i hovedsak gi arbeidsgivere beskjed om når det trengs inntektsmelding (
 
 Nav trenger inntektsmelding for arbeidstakere som har søkt om Foreldrepenger eller Svangerskapspenger. 
 
-Nav preutfyller inntektsmeldingsskjemaet med de data Nav har, og arbeidsgiver kan bekrefte eller endre. Ved endring av inntekt må årsak til endring oppgis.
+Nav ferdigutfyller inntektsmeldingsskjemaet med de data Nav har, og arbeidsgiver kan bekrefte eller endre. Ved endring av inntekt må årsak til endring oppgis.
 
 ## Interessenter
 * Alle arbeidsgivere i Norge (sender inn inntektsmelding).
@@ -151,13 +151,13 @@ sequenceDiagram
 > Løsningen er foreløpig ikke tilgjengelig i produksjon, men kan testes av leverandører i Navs testmiljø.
 
 ### Dialogporten
-Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når Nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en preutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
+Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når Nav trenger inntektsmeldinger. Dette gir LPS leverandørene en mulighet til gi oversikt over alle forespørsler fra Nav i sitt lønns og personalsystem, og komme direkte til innsendingsskjemaet for en ferdigutfylt innteksmelding på Nav sine sider via lenken i forespørselen. 
 
 Forespørslene som opprettes i dialogporten kan lese maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) eller ved å abonnere på events (se beskrivelse under eget kapittel).  
 
-Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (RequiresAttention). Det opprettes en transmission (også kalt forsendelse) med en api action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det preutfylte inntektsmeldingsskjemaet for personen det gjelder på nav.no/arbeidsgiver.  
+Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (RequiresAttention). Det opprettes en transmission (også kalt forsendelse) med en api action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på nav.no/arbeidsgiver.  
 
-Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdateres til avsluttet (Completed), og beskrivelsen vil oppdateres til at inntektsmeldingen er mottatt hos Nav. Det vil opprettes en ny transmission om at Nav har mottatt inntektsmelding for ytelsen det gjelder, og startdato for ytelsen. Dersom arbeidsgiver ønsker å gjøre endringer kan det gjøres via urlen som fortsatt ligger i første den transmission som ble opprettet. Typisk endring kan være endring i refusjon, eller lønnsendring.
+Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdateres til avsluttet (Completed), og beskrivelsen vil oppdateres til at inntektsmeldingen er mottatt hos Nav. Det vil opprettes en ny såkalt transmission om at Nav har mottatt inntektsmelding for ytelsen det gjelder, og startdato for ytelsen. Dersom arbeidsgiver ønsker å gjøre endringer kan det gjøres via urlen som fortsatt ligger i den første transmission som ble opprettet. Typisk endring kan være endring i refusjon, eller lønnsendring.
 
 Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger en ny forespørsel for samme person og samme bedrift, men med ny startdato settes forrige forespørsel til utgått, og ny dialog opprettes.
 Årsaker til av Nav ikke lenger trenger inntektsmelding kan være fordi søknaden trekkes, at startdato endres eller andre opplysninger som gjør at nye opplysninger kreves.
