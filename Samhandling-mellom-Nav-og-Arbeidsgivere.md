@@ -54,7 +54,7 @@ sequenceDiagram
 > Løsningen er foreløpig ikke tilgjengelig i produksjon, men kan testes av leverandører i Navs testmiljø.
 
 Ved innføringen av Altinn 3 Dialogporten blir det mulig for LPS-leverandørene å hente en liste over relevante forespørsler direkte fra Altinn.
-Hver forespørsel vil inneholde en såkalt apiAction, med en lenke til skjemaet på nav.no som arbeidsgiveren kan benytte for å sende inn en inntektsmelding.
+Hver forespørsel vil inneholde en såkalt API action, med en lenke til skjemaet på nav.no som arbeidsgiveren kan benytte for å sende inn en inntektsmelding.
 
 
 ```mermaid
@@ -155,7 +155,7 @@ Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når
 
 Forespørslene som opprettes i dialogporten kan leses maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) og/eller ved å abonnere på Altinn-hendelser (se beskrivelse under eget kapittel).  
 
-Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (`RequiresAttention`). Det opprettes en transmission (også kalt forsendelse) med en api action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på [Min side - arbeidsgiver](https://nav.no/arbeidsgiver).  
+Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (`RequiresAttention`). Det opprettes en transmission (også kalt forsendelse) med en API action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på [Min side - arbeidsgiver](https://nav.no/arbeidsgiver).  
 
 Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdateres til avsluttet (`Completed`), og beskrivelsen vil oppdateres til at inntektsmeldingen er mottatt hos Nav. Det vil opprettes en ny såkalt transmission om at Nav har mottatt inntektsmelding for ytelsen det gjelder, og startdato for ytelsen. Dersom arbeidsgiver ønsker å gjøre endringer kan det gjøres via urlen som fortsatt ligger i den første transmission som ble opprettet. Typisk endring kan være endring i refusjon, eller lønnsendring.
 
@@ -246,7 +246,7 @@ Eksempel svar fra dialogporten:
       ]
     }
   ],
-  // api-action med lenke til skjema
+  // API action med lenke til skjema
   "apiActions": [
     {
       "id": "0199050b-ecb8-70cd-b00b-1839cb1c6f49",
