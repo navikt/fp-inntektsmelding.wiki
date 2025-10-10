@@ -164,7 +164,7 @@ Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger
 
 Eksempel svar fra dialogporten:
 <details>
-  <summary>Eksempel</summary> 
+  <summary>Eksempler</summary> 
 
 ```json
 {
