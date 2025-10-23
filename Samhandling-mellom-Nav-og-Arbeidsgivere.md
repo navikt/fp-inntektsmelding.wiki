@@ -314,137 +314,239 @@ Eksempel svar fra dialogporten:
   }
 }
 
-Eksempel etter at inntektsmelding er sendt inn og mottatt:
+Eksempel etter at inntektsmelding er sendt inn og mottatt med kvittering:
 {
-    "id": "0199c2f8-5553-722c-b133-ac901c934969",
-    "dialogToken": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImRwLXN0YWdpbmctMjQwMzIyLW81eW1uIn0.eyJqdGkiOiIyMDg1ZjNlMi1mZDhhLTRhYjktOTE0Zi1hODcxOWZlYTZmYTUiLCJjIjoidXJuOmFsdGlubjpwZXJzb246aWRlbnRpZmllci1ubzoyMjgxMDY5OTY0MCIsImwiOjQsInAiOiJ1cm46YWx0aW5uOm9yZ2FuaXphdGlvbjppZGVudGlmaWVyLW5vOjMxNTYzMDMwNCIsInMiOiJ1cm46YWx0aW5uOnJlc291cmNlOm5hdl9mb3JlbGRyZXBlbmdlcl9pbm50ZWt0c21lbGRpbmciLCJpIjoiMDE5OWMyZjgtNTU1My03MjJjLWIxMzMtYWM5MDFjOTM0OTY5IiwiYSI6InJlYWQiLCJpc3MiOiJodHRwczovL3BsYXRmb3JtLnR0MDIuYWx0aW5uLm5vL2RpYWxvZ3BvcnRlbi9hcGkvdjEiLCJpYXQiOjE3NjAwOTUyNDksIm5iZiI6MTc2MDA5NTI0OSwiZXhwIjoxNzYwMDk1ODQ5fQ.VVl1gvPHkO_MCAL9KdGBkhVMEwBjpURrDjfrA7r4NK2GmSqm-SxkF__nPB-mKCR01CISATRfziCH4HQ8vZZcCg",
-    "party": "urn:altinn:organization:identifier-no:315630304",
-    "org": "nav",
-    "progress": null,
-    "fromServiceOwnerTransmissionsCount": 2,
-    "fromPartyTransmissionsCount": 0,
-    "attachments": [],
-    "activities": [],
-    "guiActions": [],
-    "seenSinceLastContentUpdate": [
-        {
-            "id": "0199cdda-0953-7599-abd9-3c3f8d990dae",
-            "seenAt": "2025-10-10T11:20:42.579Z",
-            "seenBy": {
-                "actorType": "PARTY_REPRESENTATIVE",
-                "actorId": "urn:altinn:person:identifier-ephemeral:ae1fff508e",
-                "actorName": "LAMPE FANTASILØS"
-            },
-            "isCurrentEndUser": true
-        }
-    ],
-    "transmissions": [
-        {
-            "id": "0199c2f8-5552-7502-9933-81169636a90d",
-            "isAuthorized": true,
-            "createdAt": "2025-10-08T08:37:58.739Z",
-            "type": "REQUEST",
-            "sender": {
-                "actorType": "SERVICE_OWNER",
-                "actorId": null,
-                "actorName": null
-            },
-            "relatedTransmissionId": null,
-            "content": {
-                "title": {
-                    "value": [
-                        {
-                            "value": "Send inn inntektsmelding",
-                            "languageCode": "nb"
-                        }
-                    ],
-                    "mediaType": "text/plain"
-                },
-                "summary": null,
-                "contentReference": null
-            },
-            "attachments": [
-                {
-                    "id": "0199c2f8-5553-722c-b173-d66d165f425f",
-                    "displayName": [
-                        {
-                            "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
-                            "languageCode": "nb"
-                        }
-                    ],
-                    "urls": [
-                        {
-                            "id": "00000000-0000-0000-0000-000000000000",
-                            "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/92753dcd-13ba-417e-9d93-ab6c13d88786",
-                            "consumerType": "GUI",
-                            "mediaType": "nb"
-                        }
+    "data": {
+        "dialogById": {
+            "dialog": {
+                "id": "0199e6cf-bb8b-7734-8090-79b433fff6a1",
+                "dialogToken": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImRwLXN0YWdpbmctMjQwMzIyLW81eW1uIn0.eyJqdGkiOiI3ZjdjNmZmNi05NTY0LTQ2ZWUtOGY4NC1iMmY5NWM1YjJmYTciLCJjIjoidXJuOmFsdGlubjpwZXJzb246aWRlbnRpZmllci1ubzoyMjgxMDY5OTY0MCIsImwiOjQsInAiOiJ1cm46YWx0aW5uOm9yZ2FuaXphdGlvbjppZGVudGlmaWVyLW5vOjMxNTYzMDMwNCIsInMiOiJ1cm46YWx0aW5uOnJlc291cmNlOm5hdl9mb3JlbGRyZXBlbmdlcl9pbm50ZWt0c21lbGRpbmciLCJpIjoiMDE5OWU2Y2YtYmI4Yi03NzM0LTgwOTAtNzliNDMzZmZmNmExIiwiYSI6InJlYWQiLCJpc3MiOiJodHRwczovL3BsYXRmb3JtLnR0MDIuYWx0aW5uLm5vL2RpYWxvZ3BvcnRlbi9hcGkvdjEiLCJpYXQiOjE3NjEyMDc4OTYsIm5iZiI6MTc2MTIwNzg5NiwiZXhwIjoxNzYxMjA4NDk2fQ.qcjOBvgACwhwqgKYDpzA_E695hYDde95GiLNOCELvImqejM2OHlqML33j-yLpYINSD4Ed2GsBVZC1Ev1wUuVAQ",
+                "party": "urn:altinn:organization:identifier-no:315630304",
+                "org": "nav",
+                "progress": null,
+                "fromServiceOwnerTransmissionsCount": 3,
+                "fromPartyTransmissionsCount": 0,
+                "attachments": [],
+                "activities": [],
+                "guiActions": [],
+                "seenSinceLastContentUpdate": [
+                    {
+                        "id": "0199e6d7-ba78-7385-b81f-c0cbb4a71e7c",
+                        "seenAt": "2025-10-15T07:48:41.720Z",
+                        "seenBy": {
+                            "actorType": "PARTY_REPRESENTATIVE",
+                            "actorId": "urn:altinn:person:identifier-ephemeral:b2ff841303",
+                            "actorName": "LAMPE FANTASILØS"
+                        },
+                        "isCurrentEndUser": true
+                    }
+                ],
+                "transmissions": [
+                    {
+                        "id": "0199e6cf-bb8a-7421-8464-76817dadb81f",
+                        "isAuthorized": true,
+                        "createdAt": "2025-10-15T07:39:57.707Z",
+                        "type": "REQUEST",
+                        "sender": {
+                            "actorType": "SERVICE_OWNER",
+                            "actorId": null,
+                            "actorName": null
+                        },
+                        "relatedTransmissionId": null,
+                        "content": {
+                            "title": {
+                                "value": [
+                                    {
+                                        "value": "Send inn inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "mediaType": "text/plain"
+                            },
+                            "summary": null,
+                            "contentReference": null
+                        },
+                        "attachments": [
+                            {
+                                "id": "0199e6cf-bb8b-7734-80d9-966de404e24e",
+                                "displayName": [
+                                    {
+                                        "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "0199e6cf-bb8b-7734-80e2-749860f06594",
+                                        "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/af8754b9-6f93-4cdc-ac7f-41d48234c9fd",
+                                        "consumerType": "GUI",
+                                        "mediaType": "nb"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "0199e6d5-e552-76ef-beaa-a5a8bb137584",
+                        "isAuthorized": true,
+                        "createdAt": "2025-10-15T07:46:41.620Z",
+                        "type": "ACCEPTANCE",
+                        "sender": {
+                            "actorType": "SERVICE_OWNER",
+                            "actorId": null,
+                            "actorName": null
+                        },
+                        "relatedTransmissionId": null,
+                        "content": {
+                            "title": {
+                                "value": [
+                                    {
+                                        "value": "Inntektsmelding mottatt",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "mediaType": "text/plain"
+                            },
+                            "summary": null,
+                            "contentReference": null
+                        },
+                        "attachments": [
+                            {
+                                "id": "0199e6d5-e554-73f5-b254-e22b6fe30b20",
+                                "displayName": [
+                                    {
+                                        "value": "Kvittering for inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "0199e6d5-e554-73f5-b269-e93b415be761",
+                                        "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/server/api/ekstern/kvittering/af8754b9-6f93-4cdc-ac7f-41d48234c9fd",
+                                        "consumerType": "API",
+                                        "mediaType": "text/plain"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "0199e6d5-e554-73f5-b272-19b1c6d3426d",
+                                "displayName": [
+                                    {
+                                        "value": "Kvittering for inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "0199e6d5-e554-73f5-b284-82bea1e24120",
+                                        "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/server/api/ekstern/kvittering/af8754b9-6f93-4cdc-ac7f-41d48234c9fd",
+                                        "consumerType": "GUI",
+                                        "mediaType": "text/plain"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "0199e6d7-b9c4-7384-9f9b-b62f52ced5c9",
+                        "isAuthorized": true,
+                        "createdAt": "2025-10-15T07:48:41.541Z",
+                        "type": "ACCEPTANCE",
+                        "sender": {
+                            "actorType": "SERVICE_OWNER",
+                            "actorId": null,
+                            "actorName": null
+                        },
+                        "relatedTransmissionId": null,
+                        "content": {
+                            "title": {
+                                "value": [
+                                    {
+                                        "value": "Inntektsmelding mottatt",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "mediaType": "text/plain"
+                            },
+                            "summary": null,
+                            "contentReference": null
+                        },
+                        "attachments": [
+                            {
+                                "id": "0199e6d7-b9c6-75b9-bdfb-f29454ae838c",
+                                "displayName": [
+                                    {
+                                        "value": "Kvittering for inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "0199e6d7-b9c6-75b9-be0f-589770785cd2",
+                                        "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/server/api/ekstern/kvittering/af8754b9-6f93-4cdc-ac7f-41d48234c9fd",
+                                        "consumerType": "API",
+                                        "mediaType": "text/plain"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "0199e6d7-b9c6-75b9-be19-6b5a083c6c5a",
+                                "displayName": [
+                                    {
+                                        "value": "Kvittering for inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "0199e6d7-b9c6-75b9-be2b-2ef88710b102",
+                                        "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/server/api/ekstern/kvittering/af8754b9-6f93-4cdc-ac7f-41d48234c9fd",
+                                        "consumerType": "GUI",
+                                        "mediaType": "text/plain"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "status": "COMPLETED",
+                "dueAt": null,
+                "createdAt": "2025-10-15T07:39:57.707Z",
+                "contentUpdatedAt": "2025-10-15T07:48:41.541Z",
+                "extendedStatus": null,
+                "endUserContext": {
+                    "systemLabels": [
+                        "DEFAULT"
                     ]
-                }
-            ]
-        },
-        {
-            "id": "0199cdda-085e-75d4-9423-f73aa4fc4ea0",
-            "isAuthorized": true,
-            "createdAt": "2025-10-10T11:20:42.335Z",
-            "type": "ACCEPTANCE",
-            "sender": {
-                "actorType": "SERVICE_OWNER",
-                "actorId": null,
-                "actorName": null
-            },
-            "relatedTransmissionId": null,
-            "content": {
-                "title": {
-                    "value": [
-                        {
-                            "value": "Inntektsmelding mottatt",
-                            "languageCode": "nb"
-                        }
-                    ],
-                    "mediaType": "text/plain"
                 },
-                "summary": null,
-                "contentReference": null
+                "content": {
+                    "title": {
+                        "mediaType": "text/plain",
+                        "value": [
+                            {
+                                "value": "Inntektsmelding for Iherdig Asterisk (13.09.01)",
+                                "languageCode": "nb"
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "mediaType": "text/plain",
+                        "value": [
+                            {
+                                "value": "Nav har mottatt inntektsmelding for søknad om foreldrepenger med startdato 10.10.25",
+                                "languageCode": "nb"
+                            }
+                        ]
+                    },
+                    "senderName": null,
+                    "additionalInfo": null,
+                    "extendedStatus": null,
+                    "mainContentReference": null
+                }
             },
-            "attachments": []
+            "errors": []
         }
-    ],
-    "status": "COMPLETED",
-    "dueAt": null,
-    "createdAt": "2025-10-08T08:37:58.739Z",
-    "contentUpdatedAt": "2025-10-10T11:20:42.335Z",
-    "extendedStatus": null,
-    "endUserContext": {
-        "systemLabels": [
-            "DEFAULT"
-        ]
-    },
-    "content": {
-        "title": {
-            "mediaType": "text/plain",
-            "value": [
-                {
-                    "value": "Inntektsmelding for Kvart Servise (30.03.01)",
-                    "languageCode": "nb"
-                }
-            ]
-        },
-        "summary": {
-            "mediaType": "text/plain",
-            "value": [
-                {
-                    "value": "Nav har mottatt inntektsmelding for søknad om foreldrepenger med startdato 26.09.25",
-                    "languageCode": "nb"
-                }
-            ]
-        },
-        "senderName": null,
-        "additionalInfo": null,
-        "extendedStatus": null,
-        "mainContentReference": null
-    },
-    "errors": []
+    }
 }
 ```
 </details>
