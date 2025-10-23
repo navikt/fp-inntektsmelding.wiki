@@ -164,12 +164,23 @@ Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger
 
 Status i dialoporten:
 ```mermaid
-erDiagram
-    USER {
-        string name
-        int age
-        string role
-    }
+graph LR
+    %% Define a dummy invisible node to pin the table to the left
+    anchor(( )):::invisible
+
+    %% The fake table
+    tableHeader["| **Name** | **Age** | **Role** |"]
+    row1["| Alice | 30 | Developer |"]
+    row2["| Bob | 25 | Designer |"]
+    row3["| Carol | 28 | Manager |"]
+
+    %% Link them vertically
+    anchor --> tableHeader --> row1 --> row2 --> row3
+
+    %% Style to make it look cleaner
+    classDef invisible fill=none,stroke=none;
+    classDef table fill=#f9f9f9,stroke=#ccc,stroke-width:1px,font-family:monospace;
+    class tableHeader, row1, row2, row3 table;
 ```
 
 
