@@ -162,6 +162,20 @@ Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdat
 Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger en ny forespørsel for samme person og samme bedrift, men med ny startdato settes forrige forespørsel til utgått, og ny dialog opprettes.
 Årsaker til av Nav ikke lenger trenger inntektsmelding kan være fordi søknaden trekkes, at startdato endres eller andre opplysninger som gjør at nye opplysninger kreves.
 
+### **Skjematisk oversikt over forespørsler i dialogporten**
+
+En forespørsel om inntektsmelding representeres av entiteten Dialog.
+En hendelse på en forespørsel representeres av entiteten transmission. Transmission inneholder attachements med url til skjemaer eller kvittering på innsendt inntektsmelding.
+En transmission vil påvirke statusen på dialogen, og beskrivelsen på dialogen.
+Dialogens status forteller om forespørselen krever oppmerksomhet, er fullført, eller er utgått.
+
+Extended status settes i tilfeller der dialogens status ikke gir nok informasjon om tilstanden på forespørselen.
+
+| Beskrivelse                             | Hva skjer                        | Dialog status/Extended status      | Transmission inneholder                                                |
+|:----------------------------------------|:---------------------------------|:-----------------------------------|------------------------------------------------------------------------|
+| Nav trenger inntektsmelding             | Dialog og transmission opprettes | REQUIRES ATTENTION                 | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
+| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | COMPLETED                          | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
+| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | Extended Status settes til EXPIRED | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
 
 Eksempel svar fra dialogporten:
 <details>
