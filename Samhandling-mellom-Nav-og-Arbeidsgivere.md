@@ -164,6 +164,12 @@ Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger
 
 Status i dialoporten:
 ```mermaid
+erDiagram
+    USER {
+        string name
+        int age
+        string role
+    }
 graph LR
     %% Define a dummy invisible node to pin the table to the left
     anchor(( )):::invisible
