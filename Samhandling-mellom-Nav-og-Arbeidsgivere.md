@@ -162,33 +162,6 @@ Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdat
 Det opprettes en ny dialog for hver forespørsel Nav trenger. Dersom Nav trenger en ny forespørsel for samme person og samme bedrift, men med ny startdato settes forrige forespørsel til utgått, og ny dialog opprettes.
 Årsaker til av Nav ikke lenger trenger inntektsmelding kan være fordi søknaden trekkes, at startdato endres eller andre opplysninger som gjør at nye opplysninger kreves.
 
-Status i dialoporten:
-```mermaid
-erDiagram
-    USER {
-        string name
-        int age
-        string role
-    }
-graph LR
-    %% Define a dummy invisible node to pin the table to the left
-    anchor(( )):::invisible
-
-    %% The fake table
-    tableHeader["| **Name** | **Age** | **Role** |"]
-    row1["| Alice | 30 | Developer |"]
-    row2["| Bob | 25 | Designer |"]
-    row3["| Carol | 28 | Manager |"]
-
-    %% Link them vertically
-    anchor --> tableHeader --> row1 --> row2 --> row3
-
-    %% Style to make it look cleaner
-    classDef invisible fill=none,stroke=none;
-    classDef table fill=#f9f9f9,stroke=#ccc,stroke-width:1px,font-family:monospace;
-    class tableHeader, row1, row2, row3 table;
-```
-
 
 Eksempel svar fra dialogporten:
 <details>
