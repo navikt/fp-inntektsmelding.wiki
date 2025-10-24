@@ -171,11 +171,11 @@ Dialogens status forteller om forespørselen krever oppmerksomhet, er fullført,
 
 Extended status settes i tilfeller der dialogens status ikke gir nok informasjon om tilstanden på forespørselen.
 
-| Beskrivelse                             | Hva skjer                        | Dialog status/Extended status      | Transmission inneholder                                                |
-|:----------------------------------------|:---------------------------------|:-----------------------------------|------------------------------------------------------------------------|
-| Nav trenger inntektsmelding             | Dialog og transmission opprettes | "status": "REQUIRES_ATTENTION"                 | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
-| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | "status": "COMPLETED"                          | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
-| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | "status": "NOT_APPLICABLE"</Br>"extendedStatus": "Expired" | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
+| Beskrivelse                             | Hva skjer                        | Dialog status/Extended status                         | Transmission inneholder                                                |
+|:----------------------------------------|:---------------------------------|:------------------------------------------------------|------------------------------------------------------------------------|
+| Nav trenger inntektsmelding             | Dialog og transmission opprettes | "status": "REQUIRES_ATTENTION"                        | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
+| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | "status": "COMPLETED"                                 | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
+| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | "status": "NOT_APPLICABLE"<br/>"extendedStatus": "Expired" | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
 
 Eksempel svar fra dialogporten:
 <details>
