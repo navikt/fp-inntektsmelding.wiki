@@ -177,9 +177,8 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
 | Nav har mottatt inntektsmelding         | Ny transmission opprettes        | "status": "COMPLETED"                                 | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
 | Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | "status": "NOT_APPLICABLE"<br/>"extendedStatus": "Expired" | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
 
-Eksempel svar fra dialogporten:
 <details>
-  <summary>Eksempler</summary> 
+  <summary>Eksempel svar fra dialogporten:</summary> 
 
 ```json
 **Nav trenger inntektsmelding:**
