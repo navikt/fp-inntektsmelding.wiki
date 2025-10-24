@@ -173,15 +173,16 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
 
 | Beskrivelse                             | Hva skjer                        | Dialog status/Extended status      | Transmission inneholder                                                |
 |:----------------------------------------|:---------------------------------|:-----------------------------------|------------------------------------------------------------------------|
-| Nav trenger inntektsmelding             | Dialog og transmission opprettes | REQUIRES ATTENTION                 | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
-| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | COMPLETED                          | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
-| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | Extended Status settes til EXPIRED | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
+| Nav trenger inntektsmelding             | Dialog og transmission opprettes | "status": "REQUIRES_ATTENTION"                 | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
+| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | "status": "COMPLETED"                          | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
+| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | "status": "NOT_APPLICABLE"</Br>"extendedStatus": "Expired" | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
 
 Eksempel svar fra dialogporten:
 <details>
   <summary>Eksempler</summary> 
 
 ```json
+**Nav trenger inntektsmelding:**
 {
   "id": "0199050b-ecb8-70cd-b008-d02951c7924b",
   "revision": "90db3ea5-f999-48cb-91e1-bd5d07b6ab9d",
@@ -329,7 +330,7 @@ Eksempel svar fra dialogporten:
   }
 }
 
-Eksempel etter at inntektsmelding er sendt inn og mottatt med kvittering:
+**Inntektsmelding er sendt inn og mottatt med kvittering:**
 {
     "data": {
         "dialogById": {
@@ -556,6 +557,154 @@ Eksempel etter at inntektsmelding er sendt inn og mottatt med kvittering:
                     "senderName": null,
                     "additionalInfo": null,
                     "extendedStatus": null,
+                    "mainContentReference": null
+                }
+            },
+            "errors": []
+        }
+    }
+}
+
+**Nav trenger ikke lenger inntektsmelding:**
+{
+    "data": {
+        "dialogById": {
+            "dialog": {
+                "id": "019a1543-be41-735d-94a3-f04c449ea43e",
+                "dialogToken": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImRwLXN0YWdpbmctMjQwMzIyLW81eW1uIn0.eyJqdGkiOiIxN2UwZDJjYi01OTg4LTRmYzItYmRkOS0xODI3MTAxZThiNzQiLCJjIjoidXJuOmFsdGlubjpwZXJzb246aWRlbnRpZmllci1ubzoyMjgxMDY5OTY0MCIsImwiOjQsInAiOiJ1cm46YWx0aW5uOm9yZ2FuaXphdGlvbjppZGVudGlmaWVyLW5vOjMxNTYzMDMwNCIsInMiOiJ1cm46YWx0aW5uOnJlc291cmNlOm5hdl9mb3JlbGRyZXBlbmdlcl9pbm50ZWt0c21lbGRpbmciLCJpIjoiMDE5YTE1NDMtYmU0MS03MzVkLTk0YTMtZjA0YzQ0OWVhNDNlIiwiYSI6InJlYWQiLCJpc3MiOiJodHRwczovL3BsYXRmb3JtLnR0MDIuYWx0aW5uLm5vL2RpYWxvZ3BvcnRlbi9hcGkvdjEiLCJpYXQiOjE3NjEyOTM2MDgsIm5iZiI6MTc2MTI5MzYwOCwiZXhwIjoxNzYxMjk0MjA4fQ.VtRMiNBh7GuRU_eJwho0ezCpVBp-T6dtsd_7S_mJVcTCR-YmOV1Z8_MZEo6ytg5npPEqbhmTJ_iqZC3Hz2CJAg",
+                "party": "urn:altinn:organization:identifier-no:315630304",
+                "org": "nav",
+                "progress": null,
+                "fromServiceOwnerTransmissionsCount": 1,
+                "fromPartyTransmissionsCount": 1,
+                "attachments": [],
+                "activities": [],
+                "guiActions": [],
+                "seenSinceLastContentUpdate": [
+                    {
+                        "id": "019a1547-12a7-710e-b57e-44cd76d9cb02",
+                        "seenAt": "2025-10-24T08:12:50.727Z",
+                        "seenBy": {
+                            "actorType": "PARTY_REPRESENTATIVE",
+                            "actorId": "urn:altinn:person:identifier-ephemeral:b2ff841303",
+                            "actorName": "LAMPE FANTASILØS"
+                        },
+                        "isCurrentEndUser": true
+                    }
+                ],
+                "transmissions": [
+                    {
+                        "id": "019a1543-be40-7095-bece-4c927fa693ee",
+                        "isAuthorized": true,
+                        "createdAt": "2025-10-24T08:09:12.513Z",
+                        "type": "REQUEST",
+                        "sender": {
+                            "actorType": "SERVICE_OWNER",
+                            "actorId": null,
+                            "actorName": null
+                        },
+                        "relatedTransmissionId": null,
+                        "content": {
+                            "title": {
+                                "value": [
+                                    {
+                                        "value": "Send inn inntektsmelding",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "mediaType": "text/plain"
+                            },
+                            "summary": null,
+                            "contentReference": null
+                        },
+                        "attachments": [
+                            {
+                                "id": "019a1543-be41-735d-9500-dd49601027a6",
+                                "displayName": [
+                                    {
+                                        "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "urls": [
+                                    {
+                                        "id": "019a1543-be41-735d-9510-2a1eb6c320e9",
+                                        "url": "https://arbeidsgiver.ekstern.dev.nav.no/fp-im-dialog/43d45dca-ff08-4996-a73f-05fd698a1f1c",
+                                        "consumerType": "GUI",
+                                        "mediaType": "nb"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "019a1545-586b-7063-9986-0939cfec5a5e",
+                        "isAuthorized": true,
+                        "createdAt": "2025-10-24T08:10:57.517Z",
+                        "type": "CORRECTION",
+                        "sender": {
+                            "actorType": "SERVICE_OWNER",
+                            "actorId": null,
+                            "actorName": null
+                        },
+                        "relatedTransmissionId": null,
+                        "content": {
+                            "title": {
+                                "value": [
+                                    {
+                                        "value": "Inntektsmeldingen er ikke lenger påkrevd",
+                                        "languageCode": "nb"
+                                    }
+                                ],
+                                "mediaType": "text/plain"
+                            },
+                            "summary": null,
+                            "contentReference": null
+                        },
+                        "attachments": []
+                    }
+                ],
+                "status": "NOT_APPLICABLE",
+                "dueAt": null,
+                "createdAt": "2025-10-24T08:09:12.513Z",
+                "contentUpdatedAt": "2025-10-24T08:10:57.517Z",
+                "extendedStatus": "Expired",
+                "endUserContext": {
+                    "systemLabels": [
+                        "DEFAULT",
+                        "SENT"
+                    ]
+                },
+                "content": {
+                    "title": {
+                        "mediaType": "text/plain",
+                        "value": [
+                            {
+                                "value": "Inntektsmelding for Verdifull Panter (07.08.01)",
+                                "languageCode": "nb"
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "mediaType": "text/plain",
+                        "value": [
+                            {
+                                "value": "Nav trenger ikke lenger denne inntektsmeldingen",
+                                "languageCode": "nb"
+                            }
+                        ]
+                    },
+                    "senderName": null,
+                    "additionalInfo": null,
+                    "extendedStatus": {
+                        "mediaType": "text/plain",
+                        "value": [
+                            {
+                                "value": "Utgått",
+                                "languageCode": "nb"
+                            }
+                        ]
+                    },
                     "mainContentReference": null
                 }
             },
