@@ -155,7 +155,7 @@ Nav oppretter forespørsler i dialogporten for å tilby maskinell lesing av når
 
 Forespørslene som opprettes i dialogporten kan leses maskinelt via [Altinn dialogporten APIer](https://platform.tt02.altinn.no/dialogporten/swagger/index.html#/Enduser) og/eller ved å abonnere på Altinn-hendelser (se beskrivelse under eget kapittel).  
 
-Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (`RequiresAttention`). Det opprettes en transmission (også kalt forsendelse) med en API action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på [Min side - arbeidsgiver](https://nav.no/arbeidsgiver).  
+Kort forklart opprettes det en dialog på den organsiasjonen personen tilhører. Dialogen gir informasjon om at Nav trenger inntektsmelding for en person med navn og fødselsdato, og en status om at en handling kreves (`RequiresAttention`). Dialogen inneholder også informasjon om fødselsenummer i feltet externalReference. Denne kan benyttes hvis man trenger å koble en dialog til en person i et annet system. Det opprettes en transmission (også kalt forsendelse) med en API action som informerer om at forespørselen gjelder foreldrepenger eller svangerskapspenger, og når ytelsen starter. I tillegg inneholder den en lenke (url) som ruter direkte til det ferdigutfylte inntektsmeldingsskjemaet for personen det gjelder på [Min side - arbeidsgiver](https://nav.no/arbeidsgiver).  
 
 Når arbeidsgiver har sendt inn inntektsmeldingen vil status på dialogen oppdateres til avsluttet (`Completed`), og beskrivelsen vil oppdateres til at inntektsmeldingen er mottatt hos Nav. Det vil opprettes en ny såkalt transmission om at Nav har mottatt inntektsmelding for ytelsen det gjelder, og startdato for ytelsen. Dersom arbeidsgiver ønsker å gjøre endringer kan det gjøres via urlen som fortsatt ligger i den første transmission som ble opprettet. Typisk endring kan være endring i refusjon, eller lønnsendring.
 
@@ -171,11 +171,12 @@ Dialogens status forteller om forespørselen krever oppmerksomhet, er fullført,
 
 Extended status settes i tilfeller der dialogens status ikke gir nok informasjon om tilstanden på forespørselen.
 
-| Beskrivelse                             | Hva skjer                        | Dialog status/Extended status                         | Transmission inneholder                                                |
-|:----------------------------------------|:---------------------------------|:------------------------------------------------------|------------------------------------------------------------------------|
-| Nav trenger inntektsmelding             | Dialog og transmission opprettes | "status": "REQUIRES_ATTENTION"                        | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
-| Nav har mottatt inntektsmelding         | Ny transmission opprettes        | "status": "COMPLETED"                                 | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
-| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes        | "status": "NOT_APPLICABLE"<br/>"extendedStatus": "Utgått" | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           |
+| Beskrivelse                             | Hva skjer                                         | Dialog                                                       | Transmission inneholder                                                |
+|:----------------------------------------|:--------------------------------------------------|:-------------------------------------------------------------|------------------------------------------------------------------------|
+| Nav trenger inntektsmelding             | Dialog og transmission opprettes                  | "status": "REQUIRES_ATTENTION"                               | Attachement - url til innsendingsskjema på nav.no.arbeidsgiverportalen |
+|                                         |                                                   | "externalReference": "00000000000"                           | Fødselsnummer på ansatt som Nav trenger innntektsmelding av            |
+| Nav har mottatt inntektsmelding         | Ny transmission opprettes                         | "status": "COMPLETED"                                        | Attachement - url til å hente innsendt inntektsmelding som pdf         |   
+| Nav trenger ikke lenger inntektsmelding | Ny transmission opprettes                         | "status": "NOT_APPLICABLE"<br/>"extendedStatus": "Expired"   | Informasjon om at inntektsmeldingen ikke lenger er nødvendig           ||                                         |                                                   |                                                                        |
 
 <details>
   <summary>Eksempel svar fra dialogporten:</summary> 
@@ -183,24 +184,25 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
 ```json
 **Nav trenger inntektsmelding:**
 {
-  "id": "0199050b-ecb8-70cd-b008-d02951c7924b",
-  "revision": "90db3ea5-f999-48cb-91e1-bd5d07b6ab9d",
+  "id": "019ab606-ad3c-72ab-97d6-ac602eed5227",
+  "revision": "cc58d0f7-efd0-4b09-9301-5ab232886ee5",
   "org": "nav",
   "serviceResource": "urn:altinn:resource:nav_foreldrepenger_inntektsmelding",
   "serviceResourceType": "genericaccessresource",
-  "party": "urn:altinn:organization:identifier-no:311592882",
-  "createdAt": "2025-09-01T11:31:31.6399620Z",
-  "updatedAt": "2025-09-01T11:31:31.6399620Z",
-  "contentUpdatedAt": "2025-09-01T11:31:31.6399620Z",
+  "party": "urn:altinn:organization:identifier-no:311536753",
+  "externalReference": "30490686076", //Fødselsnummer til den personen Nav trenger inntektsmeldingen for
+  "createdAt": "2025-11-24T13:21:22.2364010Z",
+  "updatedAt": "2025-11-24T13:21:22.2364010Z",
+  "contentUpdatedAt": "2025-11-24T13:21:22.2364010Z",
   "status": "RequiresAttention",
-  "systemLabel": "Archive",
+  "systemLabel": "Default",
   "isApiOnly": false,
   "hasUnopenedContent": true,
   "content": {
     "title": {
       "value": [
         {
-          "value": "Inntektsmelding for Vrien Dusj (02.05.03)",
+          "value": "Inntektsmelding for Sein Råvare (30.09.06)",
           "languageCode": "nb"
         }
       ],
@@ -209,27 +211,24 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
     "summary": {
       "value": [
         {
-          "value": "Nav trenger inntektsmelding for å behandle søknad om foreldrepenger med startdato 2025-09-01.",
+          "value": "Nav trenger inntektsmelding for å behandle søknad om foreldrepenger med startdato 2025-11-26.",
           "languageCode": "nb"
         }
       ],
       "mediaType": "text/plain"
     }
   },
-  "dialogToken": "*******",
   "fromServiceOwnerTransmissionsCount": 1,
   "fromPartyTransmissionsCount": 0,
   "transmissions": [
     {
-      "id": "0199050b-ecb6-759e-ae3d-9ec4e908820e",
-      "createdAt": "2025-09-01T11:31:31.6399620Z",
-      "isAuthorized": true,
+      "id": "019ab606-ad3b-7514-949c-70449c03c7af",
+      "createdAt": "2025-11-24T13:21:22.2364010Z",
       "extendedType": "INNTEKTSMELDING",
       "type": "Request",
       "sender": {
         "actorType": "ServiceOwner"
       },
-      "isOpened": false,
       "content": {
         "title": {
           "value": [
@@ -241,9 +240,10 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
           "mediaType": "text/plain"
         }
       },
+      "isOpened": false,
       "attachments": [
         {
-          "id": "0199050b-ecb8-70cd-b03b-c91b3c24456d",
+          "id": "019ab606-ad3c-72ab-9801-b89b656311b9",
           "displayName": [
             {
               "value": "Innsending av inntektsmelding på min side - arbeidsgiver hos Nav",
@@ -252,7 +252,8 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
           ],
           "urls": [
             {
-              "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+              "id": "019ab606-ad3c-72ab-9816-15bb34bccd18",
+              "url": "https://arbeidsgiver.ekstern.dev.nav.no/fp-im-dialog/3b0c6449-5870-42bd-834b-bb833cc26048",
               "mediaType": "nb",
               "consumerType": "Gui"
             }
@@ -261,17 +262,16 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
       ]
     }
   ],
-  // API action med lenke til skjema
+// API action med lenke til skjema
   "apiActions": [
     {
-      "id": "0199050b-ecb8-70cd-b00b-1839cb1c6f49",
+      "id": "019ab606-ad3c-72ab-97dc-d8942eaba4e0",
       "action": "read",
-      "isAuthorized": true,
-      "name": "Innsending av inntektsmelding for foreldrepenger med startdato 01.09.25",
+      "name": "Innsending av inntektsmelding for foreldrepenger med startdato 26.11.25",
       "endpoints": [
         {
-          "id": "0199050b-ecb8-70cd-b00c-b49b31c9f34e",
-          "url": "https://arbeidsgiver.intern.dev.nav.no/fp-im-dialog/381016ed-1cc3-42d6-97e4-34702c96c19d",
+          "id": "019ab606-ad3c-72ab-97e6-b4a384f9ad7e",
+          "url": "https://arbeidsgiver.ekstern.dev.nav.no/fp-im-dialog/3b0c6449-5870-42bd-834b-bb833cc26048",
           "httpMethod": "GET",
           "deprecated": false
         }
@@ -280,55 +280,40 @@ Extended status settes i tilfeller der dialogens status ikke gir nok informasjon
   ],
   "seenSinceLastUpdate": [
     {
-      "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
-      "seenAt": "2025-09-01T11:39:00.7223220Z",
+      "id": "019ab607-f88c-7502-a65f-013333c1c809",
+      "seenAt": "2025-11-24T13:22:47.0523380Z",
       "seenBy": {
         "actorType": "PartyRepresentative",
-        "actorName": "FATTIGMANN MODIG",
-        "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+        "actorName": "GALLUPMÅLING UTØRST",
+        "actorId": "urn:altinn:person:identifier-no:09810198874"
       },
       "isViaServiceOwner": false,
       "isCurrentEndUser": false
-    },
-    {
-      "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
-      "seenAt": "2025-09-11T19:30:27.7802360Z",
-      "seenBy": {
-        "actorType": "PartyRepresentative",
-        "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
-      },
-      "isViaServiceOwner": false,
-      "isCurrentEndUser": true
     }
   ],
   "seenSinceLastContentUpdate": [
     {
-      "id": "01990512-c6f2-74c2-8176-78b8fa46c53f",
-      "seenAt": "2025-09-01T11:39:00.7223220Z",
+      "id": "019ab607-f88c-7502-a65f-013333c1c809",
+      "seenAt": "2025-11-24T13:22:47.0523380Z",
       "seenBy": {
         "actorType": "PartyRepresentative",
-        "actorName": "FATTIGMANN MODIG",
-        "actorId": "urn:altinn:person:identifier-ephemeral:682b8b5327"
+        "actorName": "GALLUPMÅLING UTØRST",
+        "actorId": "urn:altinn:person:identifier-no:09810198874"
       },
       "isViaServiceOwner": false,
       "isCurrentEndUser": false
-    },
-    {
-      "id": "01993a41-ff44-7783-a0e2-4959048a00e2",
-      "seenAt": "2025-09-11T19:30:27.7802360Z",
-      "seenBy": {
-        "actorType": "PartyRepresentative",
-        "actorId": "urn:altinn:systemuser:uuid:5137ac3f-c402-47f0-ba25-6103f53c5fa7"
-      },
-      "isViaServiceOwner": false,
-      "isCurrentEndUser": true
     }
   ],
+  "serviceOwnerContext": {
+    "revision": "9ddecc44-a218-4a6c-bc39-635d8da78774"
+  },
   "endUserContext": {
-    "revision": "9d05c954-602f-411b-b01c-1991bdde3d23"
+    "revision": "236e2a78-375f-436b-8797-8ac98a00aa00",
+    "systemLabels": [
+      "Default"
+    ]
   }
 }
-
 **Inntektsmelding er sendt inn og mottatt med kvittering:**
 {
     "data": {
